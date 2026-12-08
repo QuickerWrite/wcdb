@@ -39,7 +39,8 @@ def main():
     elif args.target == "linux-x86_64":
         # Use the runner distribution's maintained OpenSSL 3 and zlib.
         for directory in (crypto / "include", crypto / "linux", zlib / "linux", zlib / "include"):
-            shutil.rmtree(directory)
+            if directory.exists():
+                shutil.rmtree(directory)
         options += ["-G", "Ninja", "-DCMAKE_C_COMPILER=clang", "-DCMAKE_CXX_COMPILER=clang++",
                     "-DCMAKE_C_FLAGS=-D_GNU_SOURCE", "-DCMAKE_SHARED_LINKER_FLAGS=-fuse-ld=lld"]
     else:

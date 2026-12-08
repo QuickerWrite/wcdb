@@ -4,6 +4,7 @@ set -euo pipefail
 platform=${1:?ios or macos}
 output=${2:?output directory}
 mkdir -p "$output"
+output="$(cd "$output" && pwd)"
 temp=$(mktemp -d)
 trap 'rm -rf "$temp"' EXIT
 case "$platform" in
